@@ -1,18 +1,17 @@
-import { useEffect, useState } from 'react';
-import { importLibrary } from './importLibrary';
+import { useEffect, useState } from 'react'
+
+import { importLibrary } from './importLibrary'
 
 const useGeocoder = () => {
-  const [geocoder, setGeocoder] = useState<google.maps.Geocoder | null>(null);
+  const [geocoder, setGeocoder] = useState<google.maps.Geocoder | null>(null)
 
   useEffect(() => {
     if (!geocoder) {
-      importLibrary('geocoding').then((geocoder) =>
-        setGeocoder(new geocoder.Geocoder())
-      );
+      importLibrary('geocoding').then(geocoder => setGeocoder(new geocoder.Geocoder()))
     }
-  }, [geocoder]);
+  }, [geocoder])
 
-  return geocoder;
-};
+  return geocoder
+}
 
-export default useGeocoder;
+export default useGeocoder

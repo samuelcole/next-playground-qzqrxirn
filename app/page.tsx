@@ -1,28 +1,18 @@
-import {
-  Combobox,
-  ComboboxButton,
-  ComboboxInput,
-  ComboboxOption,
-  ComboboxOptions,
-  Transition,
-} from '@headlessui/react';
-import { CheckIcon, ChevronDownIcon } from '@heroicons/react/20/solid';
-import { useState } from 'react';
-import useGeocoder from '../util/useGelocation';
+'use client'
 
-const people = [
-  { id: 1, name: 'Tom Cook' },
-  { id: 2, name: 'Wade Cooper' },
-  { id: 3, name: 'Tanya Fox' },
-  { id: 4, name: 'Arlene Mccoy' },
-  { id: 5, name: 'Devon Webb' },
-];
+import useGeocoder from '@/util/useGelocation'
+import { usePlaces } from '@/util/usePlaces'
 
 export default function Example() {
-  const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState(people[1]);
+  const geocoder = useGeocoder()
+  const places = usePlaces()
 
-  const geocoder = useGeocoder();
+  console.log({ geocoder, places })
 
-  return <div className="mx-auto h-screen w-52 pt-20">hello world</div>;
+  return (
+    <div className="mx-auto h-screen w-52 pt-20">
+      {JSON.stringify(Boolean(geocoder?.geocode))}
+      {JSON.stringify(Boolean(places?.AutocompleteSuggestion))}
+    </div>
+  )
 }
